@@ -6,6 +6,11 @@
 //
 // To move an [Unsparsed] file to a sparse file, you can use the [Sparse]
 // function.
+//
+// The [unsparsed format specification] describes the byte layout and
+// compatibility rules.
+//
+// [unsparsed format specification]: https://github.com/alexbathome/unsparse/blob/main/FORMAT.md
 package unsparse
 
 import (
@@ -37,21 +42,8 @@ var ErrNotUnsparsed = errors.New("unsparse: not an unsparsed file (bad magic)")
 // Unsparsed is the header of the binary format written by [Unsparse] and
 // read by [Sparse].
 //
-// Since a sparse file is represented with data and holes, the format simply
-// removes the holes. It is an Unsparsed header followed by zero or more
-// extents, each an [Extent] header followed by its data:
-//
-//	[8]byte          // Unsparsed.Magic
-//	[2]byte          // Unsparsed.Version
-//	[2]byte          // Unsparsed.Flags
-//	[8]byte          // Unsparsed.ApparentSize
-//	[8]byte          // Extant.Offset
-//	[8]byte          // Extant.Size
-//	[Size]byte       // extent data
-//	...              // repeated for each extent, until EOF
-//
-// All integers are big-endian. Extents are in increasing offset order and
-// never overlap; anything not covered by an extent is a hole.
+// The header is followed by zero or more ordered, non-overlapping extents.
+// Each [Extent] is followed by its data. Any uncovered range is a hole.
 type Unsparsed struct {
 	// Magic is always [Magic].
 	Magic [8]byte
