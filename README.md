@@ -15,6 +15,9 @@ Although your system won't correctly recognise this file as a sparse file you
 can use this package to efficiently convert between these formats to work around
 tooling that lacks sparse file support.
 
+For the byte layout, validity rules, and a worked example, see the
+[unsparsed format specification](FORMAT.md).
+
 ### Usage 
 
 For library usage, please see the [Go pkg.go.dev](https://pkg.go.dev/github.com/alexbathome/unsparse) docs. 
